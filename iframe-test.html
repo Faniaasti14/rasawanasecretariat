@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103A55">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rasawana">
+  <title>Rasawana Secretariat</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/logo.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #F2F6F9; }
+    main { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    iframe { width: 100%; min-height: 0; flex: 1; border: 0; display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <iframe src="https://sites.google.com/view/rasawanasecretariat" title="Rasawana Secretariat – KSE Letter Generator" allowfullscreen></iframe>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(console.error);
+    }
+  </script>
+</body>
+</html>
