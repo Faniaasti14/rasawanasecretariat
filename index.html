@@ -1,209 +1,75 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b3c55">
-  <meta name="description" content="Portal kesekretariatan Paguyuban KSE UIN Jakarta, Kabinet Rasawana.">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#103A55">
+  <meta name="description"
+        content="Rasawana Secretariat - Portal Administrasi KSE UIN Jakarta">
   <meta name="application-name" content="Rasawana Secretariat">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Rasawana">
+
   <title>Rasawana Secretariat</title>
 
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png"
+        href="./icons/icon-192.png">
+  <link rel="apple-touch-icon"
+        href="./icons/apple-touch-icon.png">
 
   <style>
-    :root {
-      color-scheme: light;
-      --navy: #0b3c55;
-      --teal: #087b7c;
-      --gold: #d9b96b;
-      --ink: #15384b;
-      --muted: #718491;
+    * {
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 28px 18px;
-      display: grid;
-      place-items: center;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 90% 8%, rgba(8,123,124,.12), transparent 28rem),
-        linear-gradient(145deg, #f5f8f8, #eaf0f3);
-    }
-    .shell {
-      width: min(100%, 520px);
-      overflow: hidden;
-      border: 1px solid rgba(16, 58, 78, .08);
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 24px 70px rgba(11, 60, 85, .13);
-    }
-    .hero {
-      position: relative;
-      isolation: isolate;
-      padding: 34px 30px 30px;
-      color: white;
-      background: linear-gradient(118deg, #0b3048 0%, #10516a 54%, #087b7c 100%);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 230px;
-      height: 230px;
-      right: -105px;
-      top: -135px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 50%;
-      box-shadow: 0 0 0 16px rgba(255,255,255,.025), 0 0 0 34px rgba(255,255,255,.018);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .logo {
-      display: block;
-      flex: 0 0 auto;
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,.16));
-    }
-    .eyebrow {
-      margin: 0 0 9px;
-      font-size: 11px;
-      line-height: 1.5;
-      letter-spacing: .17em;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.78);
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(25px, 6vw, 32px);
-      line-height: 1.12;
-      letter-spacing: -.035em;
-    }
-    .subtitle {
-      margin: 10px 0 0;
-      color: rgba(255,255,255,.82);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .gold-line {
-      width: 54px;
-      height: 4px;
-      margin-top: 22px;
-      border-radius: 10px;
-      background: var(--gold);
-    }
-    .content { padding: 30px; }
-    .intro {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.75;
-    }
-    .primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      padding: 0;
       width: 100%;
-      min-height: 54px;
-      margin-top: 24px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      color: #fff;
-      background: linear-gradient(105deg, #103f5a, #087b7c);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      box-shadow: 0 8px 18px rgba(8, 83, 103, .18);
-      transition: transform .15s ease, box-shadow .15s ease;
+      height: 100%;
+      overflow: hidden;
+      background: #F2F6F9;
     }
-    .primary:active { transform: translateY(1px); }
-    .secondary {
+
+    .app-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #F2F6F9;
+    }
+
+    iframe {
       display: block;
-      margin-top: 14px;
-      color: #315c70;
-      text-align: center;
-      font-size: 13px;
-      text-decoration: none;
-    }
-    .footer {
-      padding: 16px 24px 20px;
-      border-top: 1px solid #edf1f3;
-      color: #91a0a8;
-      text-align: center;
-      font-size: 10px;
-      letter-spacing: .11em;
-      line-height: 1.6;
-    }
-    @media (max-width: 420px) {
-      .hero { padding: 28px 22px 25px; }
-      .brand { gap: 15px; }
-      .logo { width: 82px; height: 82px; }
-      .content { padding: 25px 22px; }
-      .eyebrow { font-size: 9px; letter-spacing: .13em; }
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
     }
   </style>
 </head>
+
 <body>
-  <main class="shell">
-    <header class="hero">
-      <div class="brand">
-        <img class="logo" src="./icons/logo.png" alt="Logo Rasawana Secretariat">
-        <div>
-          <p class="eyebrow">Paguyuban KSE UIN Jakarta · Kabinet Rasawana</p>
-          <h1>Rasawana Secretariat</h1>
-          <p class="subtitle">Secretariat &amp; Administration Portal</p>
-        </div>
-      </div>
-      <div class="gold-line" aria-hidden="true"></div>
-    </header>
 
-    <section class="content">
-      <p class="intro">
-        Portal kesekretariatan Paguyuban KSE UIN Jakarta untuk mengakses layanan administrasi dan pembuatan surat izin.
-      </p>
+  <main class="app-container">
 
-      <a class="primary"
-         href="https://sites.google.com/view/rasawanasecretariat/kse-letter-generator"
-         rel="noopener">
-        Buka KSE Letter Generator <span aria-hidden="true">→</span>
-      </a>
+    <iframe
+      src="PASTE_URL_WEB_APP_EXEC_DI_SINI"
+      title="KSE Letter Generator"
+      allow="clipboard-read; clipboard-write; fullscreen"
+      allowfullscreen>
+    </iframe>
 
-      <a class="secondary"
-         href="https://sites.google.com/view/rasawanasecretariat"
-         rel="noopener">
-        Kunjungi halaman utama Rasawana Secretariat
-      </a>
-    </section>
-
-    <footer class="footer">
-      PAGUYUBAN KSE UIN JAKARTA<br>
-      KABINET RASAWANA
-    </footer>
   </main>
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((error) => {
-          console.error("Service worker registration failed:", error);
-        });
-      });
-    }
-  </script>
 </body>
 </html>
