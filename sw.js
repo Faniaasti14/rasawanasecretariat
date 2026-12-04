@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "rasawana-secretariat-v3";
+const CACHE_NAME = "rasawana-secretariat-v4";
 
 const APP_SHELL = [
   "./",
@@ -20,7 +20,6 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
 
     caches.open(CACHE_NAME)
-
       .then((cache) => {
 
         const requests = APP_SHELL.map(
@@ -32,7 +31,6 @@ self.addEventListener("install", (event) => {
         return cache.addAll(requests);
 
       })
-
       .then(() => self.skipWaiting())
 
   );
@@ -46,36 +44,31 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
 
     caches.keys()
-
       .then((keys) => Promise.all(
 
         keys
-
           .filter((key) =>
             key.startsWith("rasawana-secretariat-") &&
             key !== CACHE_NAME
           )
-
           .map((key) => caches.delete(key))
 
       ))
-
       .then(() => self.clients.claim())
 
   );
 
 });
 
-/* FETCH - NETWORK FIRST */
+/* NETWORK FIRST */
 
 self.addEventListener("fetch", (event) => {
 
   const request = event.request;
-  const url = new URL(request.url);
 
   if (
     request.method !== "GET" ||
-    url.origin !== self.location.origin
+    !request.url.startsWith(self.registration.scope)
   ) {
     return;
   }
@@ -88,7 +81,9 @@ self.addEventListener("fetch", (event) => {
 
       try {
 
-        const response = await fetch(request);
+        const response = await fetch(request, {
+          cache: "no-cache"
+        });
 
         if (response.ok) {
 
@@ -103,24 +98,12 @@ self.addEventListener("fetch", (event) => {
 
       } catch (error) {
 
-        const cached = await cache.match(
-          request,
-          { ignoreSearch: true }
-        );
+        const cached = await cache.match(request, {
+          ignoreSearch: true
+        });
 
         if (cached) {
           return cached;
-        }
-
-        if (request.mode === "navigate") {
-
-          const fallback =
-            await cache.match("./index.html");
-
-          if (fallback) {
-            return fallback;
-          }
-
         }
 
         return new Response(
