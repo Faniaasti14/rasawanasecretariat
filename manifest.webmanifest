@@ -1,15 +1,13 @@
 {
-  "id": "./",
   "name": "Rasawana Secretariat",
   "short_name": "Rasawana",
-  "description": "Secretariat & Administration Portal — Paguyuban KSE UIN Jakarta, Kabinet Rasawana.",
-  "lang": "id-ID",
+  "description": "Portal Sekretariat dan Administrasi Paguyuban KSE UIN Jakarta – Kabinet Rasawana",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f1f5f7",
-  "theme_color": "#0b3c55",
+  "background_color": "#F2F6F9",
+  "theme_color": "#103A55",
   "icons": [
     {
       "src": "./icons/icon-192.png",
