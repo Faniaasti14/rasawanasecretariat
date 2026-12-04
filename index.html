@@ -3,73 +3,155 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <meta name="theme-color" content="#103A55">
+
   <meta name="description"
-        content="Rasawana Secretariat - Portal Administrasi KSE UIN Jakarta">
-  <meta name="application-name" content="Rasawana Secretariat">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+        content="Sistem Administrasi Paguyuban KSE UIN Jakarta - Kabinet Rasawana">
+
+  <meta name="application-name"
+        content="Rasawana Secretariat">
+
+  <meta name="apple-mobile-web-app-capable"
+        content="yes">
+
   <meta name="apple-mobile-web-app-status-bar-style"
-        content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Rasawana">
+        content="default">
+
+  <meta name="apple-mobile-web-app-title"
+        content="Rasawana Secretariat">
 
   <title>Rasawana Secretariat</title>
 
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png"
-        href="./icons/icon-192.png">
+  <!-- IDENTITAS APLIKASI -->
+
+  <link rel="manifest"
+        href="./manifest.webmanifest">
+
+  <link rel="icon"
+        type="image/png"
+        href="./icons/icon-192.png?v=3">
+
   <link rel="apple-touch-icon"
-        href="./icons/apple-touch-icon.png">
+        sizes="180x180"
+        href="./icons/apple-touch-icon.png?v=3">
 
   <style>
+
     * {
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
       background: #F2F6F9;
+      font-family: Arial, sans-serif;
     }
 
     .app-container {
-      position: fixed;
-      inset: 0;
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      height: 100%;
+      height: 100vh;
       height: 100dvh;
+
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
+
       background: #F2F6F9;
     }
 
     iframe {
       display: block;
+      flex: 1;
       width: 100%;
-      height: 100%;
+      min-height: 0;
       border: none;
-      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      background: #F2F6F9;
     }
+
+    .fallback {
+      padding: 7px 12px;
+      text-align: center;
+      font-size: 11px;
+      background: #F2F6F9;
+    }
+
+    .fallback a {
+      color: #103A55;
+      text-decoration: none;
+    }
+
   </style>
+
 </head>
 
 <body>
 
   <main class="app-container">
 
+    <!-- KSE LETTER GENERATOR -->
+
     <iframe
-      src="PASTE_URL_WEB_APP_EXEC_DI_SINI"
+      id="letterGenerator"
+      src="https://script.google.com/macros/s/AKfycbxk3BArHK2zKw7WyWkrHeCrQVA_w8y8PnKSZXnmM0g2YFVzHHbbvZGUVuMtjrRSnTyM9w/exec"
       title="KSE Letter Generator"
-      allow="clipboard-read; clipboard-write; fullscreen"
+      loading="eager"
       allowfullscreen>
     </iframe>
 
+    <div class="fallback">
+      <a href="https://sites.google.com/view/rasawanasecretariat">
+        Buka langsung jika formulir tidak tampil
+      </a>
+    </div>
+
   </main>
+
+  <script>
+
+    /* REGISTER SERVICE WORKER */
+
+    if ("serviceWorker" in navigator) {
+
+      window.addEventListener("load", async () => {
+
+        try {
+
+          const registration =
+            await navigator.serviceWorker.register(
+              "./sw.js",
+              { updateViaCache: "none" }
+            );
+
+          await registration.update();
+
+          console.log("Rasawana Secretariat siap.");
+
+        } catch (error) {
+
+          console.error(
+            "Service Worker gagal:",
+            error
+          );
+
+        }
+
+      });
+
+    }
+
+  </script>
 
 </body>
 </html>
